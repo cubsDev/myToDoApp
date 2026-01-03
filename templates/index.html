@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My ToDo App</title>
+    <style>
+        /* --- STYLES  with CSS--- */
+        body {
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            color: #333333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Mode    */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .container {
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark-mode input[type="text"] {
+            background-color: #333333;
+            color: white;
+        }
+
+        body.dark-mode .todo-item {
+            border-bottom: 1px solid #444444;
+        }
+
+        /*  Layout Elements  */
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background-color: #0056b3;
+            color: white;
+            font-size: 16px;
+        }
+
+        .btn-add:hover {
+            background-color: #004494;
+        }
+
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .task-text {
+            font-size: 16px;
+        }
+
+        .completed-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-complete {
+            background-color: #e2e6ea;
+            color: #333;
+        }
+
+        .btn-edit {
+            background-color: #ffc107;
+            color: black;
+            text-decoration: none;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .toggle-container {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .btn-toggle {
+            background: none;
+            color: #0056b3;
+            border: 1px solid #0056b3;
+        }
+
+        .btn-toggle:hover {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="toggle-container">
+            <button class="btn-toggle" onclick="toggleDarkMode()">Dark Mode</button>
+        </div>
+
+        <h1>My ToDo App</h1>
+
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="Enter a new task..." required autocomplete="off">
+            <button type="submit" class="btn-add">Add</button>
+        </form>
+
+        <div>
+            {% for todo in todo_list %}
+            <div class="todo-item">
+                <span class="task-text {% if todo.complete %}completed-text{% endif %}">
+                    {{ todo.title }}
+                </span>
+
+                <div class="actions">
+                    <a href="/update/{{ todo.id }}">
+                        <button class="btn-complete">
+                            {% if todo.complete %}Undo{% else %}Done{% endif %}
+                        </button>
+                    </a>
+
+                    <a href="/edit/{{ todo.id }}">
+                        <button class="btn-edit">Edit</button>
+                    </a>
+
+                    <a href="/delete/{{ todo.id }}">
+                        <button class="btn-delete">Delete</button>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; font-size: 14px;">
+            <a href="/privacy" style="color: #666; margin-right: 15px;">Privacy Policy</a>
+            <a href="/collaboration" style="color: #666;">Collaboration Info</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            // Adds or removes the 'dark-mode' class
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+
+</html>

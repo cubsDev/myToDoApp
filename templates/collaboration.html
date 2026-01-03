@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaboration with PSP</title>
+    <style>
+        /* --- CSS styling --- */
+        body {
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            color: #333333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Mode  */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .container {
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* text aspects & Layout */
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        ul {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Button styling */
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            color: #0056b3;
+            padding: 10px;
+            font-size: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 20px;
+        }
+
+        .btn-cancel:hover {
+            text-decoration: underline;
+        }
+
+        .toggle-container {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .btn-toggle {
+            background: none;
+            color: #0056b3;
+            border: 1px solid #0056b3;
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+
+        .btn-toggle:hover {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="toggle-container">
+            <button class="btn-toggle" onclick="toggleDarkMode()">Dark Mode</button>
+        </div>
+
+        <h1>Collaboration with PSP</h1>
+
+        <p>To support a partnership with a personalisation services provider, I suggest building a RESTful API for the
+            ToDo application. This API will allow the partner to request specific information about a user’s habits and
+            workload. The access to the ToDo database will be limited following GDPR provisions to protect users’
+            privacy.</p>
+
+        <p>I would use a RESTful architecture for this project because thanks to the principle of platform independence
+            a client can access an API irrespective of its internal implementation (Microsoft, n.d.). RESTful uses in
+            fact standard HTTP protocols allowing different software systems to communicate.</p>
+
+        <p>Using a set of standard methods – e.g. GET to retrieve data - REST provides an architecture that any
+            developer or service provider can easily utilise. This ensures that the personalisation service provider can
+            seamlessly interact with my ToDo application without needing to understand the code running in the
+            background. (What Is REST?, 2025)</p>
+
+        <p>RESTful APIs are known to be simple, scalable, and stateless, which makes them efficient for managing the
+            data exchange required by the service provider(What Is RESTful API?, n.d.). They usually transfer data in
+            HTML, XML, plain text, PDF, JPEG, JSON, and other formats (What Is REST?, 2025). With this format the
+            information is structured in a way that is easily readable both by humans and computers. One of the
+            mentioned benefits of REST architecture is its scalability, thanks to REST’s statelessness quality in
+            handlining requests without causing communication bottlenecks that can hinder performances.</p>
+
+        <p>I propose offering the following two specific API services:</p>
+
+        <ul>
+            <li><strong>Workload index:</strong> This service would provide an index of the level of business of the
+                user. Comparing the incomplete tasks with the user’s average (in a specific timeframe) it would be
+                possible to understand the level of workload the user is experiencing. This the index would be
+                calculated internally and then returned to the service provider. The latter would get a quantitative
+                value that could range from 1 (free time) to 5 (very busy).</li>
+            <p><strong>Personalisation Use:</strong> If the API reports level 5 of workload, the partner application
+                could tailor its interface to offer "Deep Focus" playlists (in the case of a music streaming app) or
+                quick meal options (in the case of a delivery service) to help the user manage better their time.</p>
+
+            <li><strong>Friction-Less service:</strong> This service will detect the tasks that the user frequently
+                schedules but rarely ticks as complete, detecting patterns of procrastination. In this way is it
+                possible to understand which tasks the user struggles the most to complete.</li>
+            <p><strong>Personalisation:</strong> The partner provider could send to the user personalised advertisements
+                of product/services that can help them with their procrastination issues. E.g. if the user rarely ticks
+                off the “going to the gym” task after 48h the provider could use this information to sell aspirational
+                ads of fitness courses or apps.</p>
+        </ul>
+
+        <form action="/" method="GET" style="text-align: center;">
+            <button class="btn-cancel">Back to Tasks</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            // Adds or removes the 'dark-mode' class
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+
+</html>

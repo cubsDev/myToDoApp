@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Statement</title>
+    <style>
+        /* --- CSS styling ---  */
+        body {
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            color: #333333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Mode     */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .container {
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* text aspects & Layout */
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        ul {
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Button   */
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            color: #0056b3;
+            padding: 10px;
+            font-size: 16px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 20px;
+        }
+
+        .btn-cancel:hover {
+            text-decoration: underline;
+        }
+
+        .toggle-container {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .btn-toggle {
+            background: none;
+            color: #0056b3;
+            border: 1px solid #0056b3;
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+
+        .btn-toggle:hover {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="toggle-container">
+            <button class="btn-toggle" onclick="toggleDarkMode()">Dark Mode</button>
+        </div>
+
+        <h1>Privacy Statement</h1>
+
+        <p>When sharing data with a third-party personalisation service provider, the ToDo app must adhere to the
+            General Data Protection Regulation (GDPR, 2016).</p>
+
+        <p>The app’s operations fall within the Territorial scope of the GDPR because the processing of personal data is
+            established in the EU (GDPR, 2016, Article 3(1)) and those data are related to European citizen (GDPR, 2016,
+            Article 3(2)).</p>
+
+        <p>In the context of this ToDo application, the data collected - such as task titles (e.g., "Pick up
+            prescription", "Email solicitor"), completion dates, and habits - must be classified as Personal Data. Even
+            if we were to strip away the user's name and replace it with a random number (pseudonymisation process), the
+            data would still be considered personal data under GDPR. This is because the content of the tasks is
+            directly related to the "data subject" (the user), by the definition of personal data (GDPR, 2016, Article
+            4(1)).</p>
+
+        <p>To ensure this API service is compliant, we must apply the principles of data (GDPR, 2016, Article 5):</p>
+        <ul>
+            <li><strong>Lawfulness, Fairness, and Transparency:</strong> The user must be clearly informed that their
+                task history will be analysed for personalisation purposes. Before activation the API consent (GDPR,
+                2016, Article 6(1)(a)) for the processing must be obtained fairly, without using dark-pattern or other
+                deceiving practices.</li>
+            <li><strong>Purpose Limitation:</strong> The API must ensure the data is used only for the personalisation
+                services declared (“specified, explicit and legitimate purposes”(GDPR, 2016, Article 5(1)(b))).</li>
+            <li><strong>Data Minimisation:</strong> The app must only collect and share the minimum amount of data
+                necessary. The “Workload index” is conceived in this perspective. The partner provider only needs to
+                know the level of business, not any other detail. Providing an index instead of a set of personal data
+                minimises the sharing of personal data between service providers.</li>
+            <li><strong>Storage Limitation:</strong> The data must be stored only for the necessary amount of time
+                necessary to the provision of the service. The API agreement should require the partner to delete the
+                user's behavioural data once the personalisation service has been delivered, rather than storing a
+                permanent history of user data.</li>
+            <li><strong>Integrity and Confidentiality:</strong> Technical measures must be put in place to ensure
+                appropriate security of personal data. This includes to establish cyber-security practices throughout
+                all the processing and storing of personal data.</li>
+        </ul>
+
+        <p>Once assured compliance to these principles it must be put in place a mechanism that can provide the user
+            with information and access about their personal data. In particular regarding the right to access (GDPR,
+            2016, Article 15) and the right to be forgotten (GDPR, 2016, Article 17). In the API use cases it is also
+            necessary to assess whether the data processing can be defined as automated, including profiling (GDPR,
+            2016, Article 22), and if the processing involves special categories of personal data (GDPR, 2016, Article
+            9(1)).</p>
+
+        <p>The ToDo app with personalised API services might be cleared by the main effect of Article 22 with a
+            transparent privacy policy that ask specific consent for the processing. The chance that the user would
+            input sensitive personal data, though, is present and highly possible (e.g. “Remember to speak to the Imam
+            [religion related word. Religious belief could be inferred] about Farid” or “Ask Gustav more flags for the
+            protest on Friday [political belief could be inferred]”). For this reason it is better to adopt the stricter
+            standard to avoid costly (up to 4% of total worldwide annual turnover) sanctions by the DPA (Data Protection
+            Authority) (GDPR, 2016, Article 83(5)).</p>
+
+        <form action="/" method="GET" style="text-align: center;">
+            <button class="btn-cancel">Back to Tasks</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            // Adds or removes the 'dark-mode' class
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+
+</html>

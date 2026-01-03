@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+    <style>
+        /* --- CSS STYLES --- */
+        body {
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+            color: #333333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .container {
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        body.dark-mode input[type="text"] {
+            background-color: #333333;
+            color: white;
+        }
+
+        /* Layout Elements */
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .btn-save {
+            background-color: #0056b3;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #004494;
+        }
+
+        .btn-cancel {
+            background-color: transparent;
+            color: #0056b3;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .btn-cancel:hover {
+            text-decoration: underline;
+        }
+
+        .toggle-container {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .btn-toggle {
+            background: none;
+            color: #0056b3;
+            border: 1px solid #0056b3;
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+
+        .btn-toggle:hover {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="toggle-container">
+            <button class="btn-toggle" onclick="toggleDarkMode()">Dark Mode</button>
+        </div>
+
+        <h1>Edit Task</h1>
+
+        <form action="/edit/{{ todo.id }}" method="POST">
+            <input type="text" name="title" value="{{ todo.title }}" required autocomplete="off">
+            <button type="submit" class="btn-save">Save Changes</button>
+        </form>
+
+        <form action="/" method="GET" style="text-align: center;">
+            <button class="btn-cancel">Cancel</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            // Adds or removes the 'dark-mode' class
+            document.body.classList.toggle("dark-mode");
+        }
+    </script>
+</body>
+
+</html>
